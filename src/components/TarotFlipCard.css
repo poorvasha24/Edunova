@@ -1,0 +1,184 @@
+@property --tarot-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.tarot-card {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 768 / 1376;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 20px;
+  outline: none;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  perspective: 1100px;
+  transform-style: preserve-3d;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tarot-card__aura {
+  position: absolute;
+  z-index: -1;
+  inset: -3px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--tarot-angle),
+    transparent 0deg,
+    rgba(101, 218, 255, 0.35) 58deg,
+    rgba(245, 253, 255, 0.95) 82deg,
+    rgba(63, 173, 255, 0.2) 108deg,
+    transparent 154deg,
+    transparent 225deg,
+    rgba(66, 197, 255, 0.72) 278deg,
+    transparent 314deg
+  );
+  filter: blur(7px);
+  opacity: 0.56;
+  pointer-events: none;
+  animation: tarot-aura-spin 8s linear infinite;
+  transition: filter 240ms ease, opacity 240ms ease;
+}
+
+.tarot-card:hover .tarot-card__aura,
+.tarot-card:focus-visible .tarot-card__aura {
+  filter: blur(10px);
+  opacity: 0.96;
+}
+
+.tarot-card:focus-visible {
+  outline: 2px solid #d5faff;
+  outline-offset: 6px;
+}
+
+.tarot-card__scene {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: visible;
+  border-radius: inherit;
+  transform-style: preserve-3d;
+}
+
+.tarot-card__face {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  border: 1px solid rgba(207, 240, 255, 0.46);
+  border-radius: inherit;
+  background: #080c14;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55), inset 0 0 24px rgba(163, 219, 255, 0.08);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.tarot-card__face--back {
+  transform: rotateY(0deg);
+}
+
+.tarot-card__face--front {
+  transform: rotateY(180deg);
+}
+
+.tarot-card__face > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+.tarot-card__details {
+  position: absolute;
+  inset: 27% 8% 25%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.35rem, 0.9vw, 0.7rem);
+  padding: clamp(0.55rem, 1.2vw, 1rem);
+  overflow: hidden;
+  border: 1px solid rgba(219, 189, 133, 0.42);
+  border-radius: 16px;
+  background: radial-gradient(ellipse, rgba(3, 14, 33, 0.9), rgba(3, 16, 37, 0.74) 66%, rgba(3, 16, 37, 0.38));
+  box-shadow: 0 0 26px rgba(4, 17, 40, 0.5), inset 0 0 24px rgba(1, 13, 33, 0.48);
+  color: #fffaf0;
+  text-align: center;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+.tarot-card__number {
+  color: #f0d7a8;
+  font-size: clamp(0.68rem, 0.95vw, 0.86rem);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+
+.tarot-card__title {
+  font-size: clamp(0.78rem, 1.35vw, 1.2rem);
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: 0.025em;
+}
+
+.tarot-card__tagline {
+  color: #d7ecff;
+  font-size: clamp(0.65rem, 0.92vw, 0.82rem);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.tarot-card__description {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: clamp(0.59rem, 0.78vw, 0.72rem);
+  line-height: 1.4;
+}
+
+.tarot-card__domain-list {
+  display: grid;
+  width: 100%;
+  gap: 0.22rem;
+  color: #d7ecff;
+  font-size: clamp(0.67rem, 0.88vw, 0.82rem);
+  line-height: 1.32;
+  text-align: left;
+}
+
+.tarot-card__domain-list > span {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.tarot-card__domain-list b {
+  color: #f0d7a8;
+  font-size: 0.72em;
+  letter-spacing: 0.12em;
+}
+
+@keyframes tarot-aura-spin {
+  to {
+    --tarot-angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tarot-card__aura {
+    animation-duration: 30s;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Edunova Hackathon — Ideas Into Orbit",
+  "description": "Edunova is a space for curious minds to build bold ideas together. Join the next Edunova hackathon.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
